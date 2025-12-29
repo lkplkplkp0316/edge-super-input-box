@@ -1,0 +1,17 @@
+# 开发文件
+.DS_Store
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 备份文件
+批量问AI/
+批量问AI.zip
+
+# 临时文件
+*.tmp
+temp/

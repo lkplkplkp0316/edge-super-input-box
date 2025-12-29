@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 分屏</title>
+  <link rel="stylesheet" href="split.css">
+</head>
+<body>
+  <!-- 顶部控制栏 -->
+  <div class="control-bar">
+    <div class="control-title">🚀 AI 分屏</div>
+    <div class="control-buttons">
+      <button class="control-btn" id="btnAddChatGPT">💬 ChatGPT</button>
+      <button class="control-btn" id="btnAddGemini">✨ Gemini</button>
+      <button class="control-btn" id="btnAddClaude">🤖 Claude</button>
+      <button class="control-btn danger" id="btnClearAll">✕ 清空</button>
+    </div>
+  </div>
+
+  <!-- 分屏容器 -->
+  <div class="split-container" id="splitContainer">
+    <div class="empty-state">
+      <div class="empty-icon">🖥️</div>
+      <h2>开始使用分屏</h2>
+      <p>点击上方按钮添加 AI 网站</p>
+      <p class="hint">支持同时添加多个网站进行对比</p>
+    </div>
+  </div>
+
+  <!-- 统一输入框（底部） -->
+  <div class="input-bar" id="inputBar" style="display: none;">
+    <input type="text" class="unified-input" id="unifiedInput" placeholder="输入问题，发送到所有 AI...">
+    <button class="send-btn" id="btnSend">发送</button>
+  </div>
+
+  <script src="split.js"></script>
+</body>
+</html>

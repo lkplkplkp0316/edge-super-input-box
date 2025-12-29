@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "超级输入框 - 多AI同步助手",
+  "version": "1.0.0",
+  "description": "同时向多个AI网站发送问题，支持分屏浏览和统一输入",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*",
+    "https://accounts.google.com/*",
+    "https://www.phind.com/*",
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "test.html",
+  "action": {
+    "default_popup": "sidepanel.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    },
+    "default_title": "打开超级输入框"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://chatgpt.com/*",
+      "https://chat.openai.com/*",
+      "https://gemini.google.com/*",
+      "https://claude.ai/*",
+      "https://www.phind.com/*"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["iframe-inject.js"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*",
+        "https://www.phind.com/*"
+      ]
+    }
+  ]
+}
